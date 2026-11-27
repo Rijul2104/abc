@@ -1,0 +1,10 @@
+word = input("Enter a word: ")
+suffix = "ing"
+
+if word.endswith(suffix):
+    root = word[:-len(suffix)]
+    print("Root word:", root)
+    print("Suffix:", suffix)
+else:
+    print("No matching suffix found.")
+    print("Original word:", word)

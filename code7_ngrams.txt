@@ -1,0 +1,22 @@
+import nltk
+
+nltk.download('punkt')
+nltk.download('punkt_tab')
+
+from nltk.util import ngrams
+
+sentence = "I love machine learning"
+
+words = nltk.word_tokenize(sentence)
+
+print("Unigrams:")
+for gram in ngrams(words, 1):
+    print(gram)
+
+print("\nBigrams:")
+for gram in ngrams(words, 2):
+    print(gram)
+
+print("\nTrigrams:")
+for gram in ngrams(words, 3):
+    print(gram)

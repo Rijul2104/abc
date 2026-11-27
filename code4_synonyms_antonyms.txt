@@ -1,0 +1,22 @@
+import nltk
+
+nltk.download('wordnet')
+nltk.download('omw-1.4')
+
+from nltk.corpus import wordnet
+
+word = input("Enter a word: ")
+
+synonyms = set()
+antonyms = set()
+
+for syn in wordnet.synsets(word):
+    for lemma in syn.lemmas():
+        synonyms.add(lemma.name().replace("_", " "))
+
+        if lemma.antonyms():
+            for antonym in lemma.antonyms():
+                antonyms.add(antonym.name().replace("_", " "))
+
+print("Synonyms:", sorted(synonyms))
+print("Antonyms:", sorted(antonyms))

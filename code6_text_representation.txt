@@ -1,0 +1,73 @@
+import pandas as pd
+import numpy as np
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+from gensim.models import Word2Vec
+
+df = pd.read_csv("data.csv")
+
+if "Model" not in df.columns:
+    raise ValueError("Model column not found in data.csv")
+
+documents = df["Model"].fillna("").astype(str).tolist()
+
+# Bag of Words
+cv = CountVectorizer()
+bow_matrix = cv.fit_transform(documents)
+
+print("Bag of Words:")
+print(pd.DataFrame(
+    bow_matrix.toarray(),
+    columns=cv.get_feature_names_out()
+).head())
+
+# Normalized Count
+count_matrix = bow_matrix.toarray()
+row_sum = count_matrix.sum(axis=1, keepdims=True)
+
+normalized_matrix = np.divide(
+    count_matrix,
+    row_sum,
+    out=np.zeros_like(count_matrix, dtype=float),
+    where=row_sum != 0
+)
+
+print("\nNormalized Count:")
+print(pd.DataFrame(
+    normalized_matrix,
+    columns=cv.get_feature_names_out()
+).head())
+
+# TF-IDF
+tfidf = TfidfVectorizer()
+tfidf_matrix = tfidf.fit_transform(documents)
+
+print("\nTF-IDF:")
+print(pd.DataFrame(
+    tfidf_matrix.toarray(),
+    columns=tfidf.get_feature_names_out()
+).head())
+
+# Word2Vec
+tokenized_data = [
+    doc.lower().split()
+    for doc in documents
+    if doc.strip()
+]
+
+if tokenized_data:
+    model = Word2Vec(
+        sentences=tokenized_data,
+        vector_size=10,
+        min_count=1,
+        workers=1,
+        epochs=10,
+        seed=42
+    )
+
+    first_word = tokenized_data[0][0]
+
+    print("\nWord2Vec:")
+    print("Word:", first_word)
+    print("Vector:", model.wv[first_word])
+else:
+    print("No text available for Word2Vec.")

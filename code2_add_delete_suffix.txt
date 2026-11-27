@@ -1,0 +1,15 @@
+root = input("Enter the root word: ")
+add = input("Enter the suffix to add: ")
+delete = input("Enter the suffix to delete: ")
+
+result = root
+
+if delete:
+    if result.endswith(delete):
+        result = result[:-len(delete)]
+    else:
+        print("Suffix to delete not found.")
+
+result = result + add
+
+print("Final word:", result)
